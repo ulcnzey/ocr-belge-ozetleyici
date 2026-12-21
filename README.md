@@ -4,6 +4,8 @@ Görsel belgelerdeki Türkçe metinleri **Tesseract OCR** ile çevrimdışı oku
 
 Tüm işlem **%100 yerel (offline)** ortamda gerçekleşir; hiçbir belge veya veri harici bulut sunucularına gönderilmez.
 
+[docs/ocr_demo.gif]
+
 ---
 
 ## Özellikler
@@ -44,6 +46,8 @@ Terminal Çıktısı + cikti/<dosya_adi>_ozet.txt
 ```text
 ocr-belge-ozetleyici/
 ├── cikti/                # Üretilen ham metin ve özet dosyaları (.gitignore içinde)
+├── docs/
+│   └── ocr_demo.gif      # Uygulama demo GIF'i
 ├── ornek_belgeler/       # Test için kullanılan örnek görseller
 ├── src/
 │   ├── ocr_motoru.py     # Görüntü ön işleme ve Tesseract OCR modülü
@@ -160,6 +164,6 @@ Bu proje geliştirilirken karşılaşılan gerçek sorunlar ve yapılan iyileşt
 
 ---
 
-## Lisans / Not
+## Not
 
 Bu proje, **iş yeri eğitimi** kapsamında OCR mantığını, görüntü ön işleme temellerini, yerel büyük dil modeli (LLM) entegrasyonunu ve Git/GitHub iş akışlarını uygulamalı olarak öğrenmek amacıyla geliştirilmiştir.
