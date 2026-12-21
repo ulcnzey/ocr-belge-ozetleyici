@@ -4,7 +4,7 @@ Görsel belgelerdeki Türkçe metinleri **Tesseract OCR** ile çevrimdışı oku
 
 Tüm işlem **%100 yerel (offline)** ortamda gerçekleşir; hiçbir belge veya veri harici bulut sunucularına gönderilmez.
 
-[docs/ocr_demo.gif]
+![docs/ocr_demo.gif]
 
 ---
 
