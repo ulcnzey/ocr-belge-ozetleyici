@@ -1,12 +1,14 @@
 import os
 import sys
+import tkinter as tk
+from tkinter import filedialog
 from ocr_motoru import metin_cikar
 from ozetleyici import metni_ozetle
 
 
 def belgeyi_isle(gorsel_yolu: str, cikti_klasoru: str = "cikti") -> None:
     """Görselden OCR ile metin çıkarır, özetler ve sonucu dosyaya kaydeder."""
-    print(f"1/2 Görsel okunuyor (OCR): {gorsel_yolu}")
+    print(f"\n1/2 Görsel okunuyor (OCR): {gorsel_yolu}")
     ham_metin = metin_cikar(gorsel_yolu, dil="tur")
 
     print("2/2 Özet hazırlanıyor (Ollama - qwen2.5:3b)...")
@@ -30,7 +32,35 @@ def belgeyi_isle(gorsel_yolu: str, cikti_klasoru: str = "cikti") -> None:
     print(f"\nTam sonuç kaydedildi: {cikti_yolu}")
 
 
+def dosya_sec() -> str:
+    """Argüman verilmediyse Windows dosya seçme penceresi açar."""
+    if len(sys.argv) > 1:
+        return sys.argv[1].strip().lstrip("&").strip().strip('"').strip("'")
+
+    pencere = tk.Tk()
+    pencere.withdraw()  # Boş ana pencereyi gizle
+    pencere.attributes("-topmost", True)  # Seçim penceresini en öne getir
+
+    secilen_dosya = filedialog.askopenfilename(
+        title="Özetlenecek görseli seçin",
+        filetypes=[
+            ("Görsel Dosyaları", "*.png *.jpg *.jpeg *.bmp *.webp *.tiff"),
+            ("Tüm Dosyalar", "*.*"),
+        ],
+    )
+    pencere.destroy()
+    return secilen_dosya
+
+
 if __name__ == "__main__":
-    # Komut satırından dosya yolu verilmediyse varsayılan test görselini kullan
-    hedef_dosya = sys.argv[1] if len(sys.argv) > 1 else os.path.join("ornek_belgeler", "test.png")
+    hedef_dosya = dosya_sec()
+
+    if not hedef_dosya:
+        print("Herhangi bir görsel seçilmedi. İşlem iptal edildi.")
+        sys.exit(0)
+
+    if not os.path.exists(hedef_dosya):
+        print(f"Hata: Görsel bulunamadı -> {hedef_dosya}")
+        sys.exit(1)
+
     belgeyi_isle(hedef_dosya)
