@@ -1,5 +1,5 @@
 import os
-from PIL import Image, ImageEnhance
+from PIL import Image, ImageEnhance, ImageOps, ImageStat
 import pytesseract
 
 # Windows'ta Tesseract'ın varsayılan kurulum yolu
@@ -9,8 +9,14 @@ if os.path.exists(VARSAYILAN_TESSERACT):
 
 
 def goruntuyu_hazirla(gorsel: Image.Image) -> Image.Image:
-    """Okuma doğruluğunu artırmak için görseli gri tonlamaya çevirir ve kontrastı artırır."""
-    gri = gorsel.convert("L") 
+    """Görseli gri tonlamaya çevirir, koyu temaysa ters çevirir ve kontrastı artırır."""
+    gri = gorsel.convert("L")
+
+    # Ortalama parlaklık 128'in altındaysa koyu tema (siyah zemin / beyaz yazı) demektir
+    ortalama_parlaklik = ImageStat.Stat(gri).mean[0]
+    if ortalama_parlaklik < 128:
+        gri = ImageOps.invert(gri)
+
     kontrastli = ImageEnhance.Contrast(gri).enhance(1.8)
     return kontrastli
 
